@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La paciente silenciosa - La Trastienda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <header>
+    <a href="index.html" aria-label="Volver al inicio">
+      <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m12 19-7-7 7-7"></path>
+        <path d="M19 12H5"></path>
+      </svg>
+    </a>
+    <span>Detalle del libro</span>
+  </header>
+
+  <main class="book-detail">
+    <div class="book-cover-wrap">
+      <span class="badge badge--featured">Más vendido</span>
+      <img class="card-cover" src="img/paciente-silenciosa.svg" alt="Portada de La paciente silenciosa">
+    </div>
+
+    <h1>La paciente silenciosa</h1>
+    <p class="book-author">Alex Michaelides</p>
+    <p class="book-price">19,90 €</p>
+
+    <button type="button" class="btn-primary" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
+
+    <section class="book-synopsis">
+      <h2>Sinopsis</h2>
+      <p>Alicia Berenson tenía una vida aparentemente perfecta: pintora reconocida, casada con un fotógrafo de moda y residente en una de las zonas más exclusivas de Londres. Una noche, tras regresar su marido a casa, le dispara cinco veces en la cara y desde entonces no vuelve a pronunciar una sola palabra.</p>
+      <p>Theo Faber, un psicoterapeuta forense obsesionado con el caso, consigue un puesto en la clínica psiquiátrica donde está internada dispuesto a hacerla hablar y descubrir qué ocurrió realmente aquella noche.</p>
+    </section>
+
+    <section>
+      <h2>Ficha técnica</h2>
+      <ul class="book-specs">
+        <li>ISBN: 978-84-204-3545-9</li>
+        <li>Páginas: 368</li>
+        <li>Editorial: Alfaguara</li>
+        <li>Encuadernación: Tapa dura</li>
+      </ul>
+    </section>
+  </main>
+
+  <dialog id="modal-cesta" class="modal" aria-labelledby="titulo-modal-cesta">
+    <h2 id="titulo-modal-cesta">Añadido a tu cesta</h2>
+    <p>El libro se ha guardado en tu cesta. ¿Qué quieres hacer ahora?</p>
+    <a href="carrito.html">Ir a la cesta</a>
+    <form method="dialog">
+      <button type="submit">Seguir comprando</button>
+    </form>
+  </dialog>
+
+</body>
+</html>

@@ -13,8 +13,21 @@
 
   <header>
     <a href="index.html">La Trastienda</a>
-    <button type="button" aria-label="Buscar">🔍</button>
-    <button type="button" aria-label="Abrir menú">☰</button>
+    <div>
+      <button type="button" aria-label="Buscar libros">
+        <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+      </button>
+      <button type="button" popovertarget="menu-drawer" aria-label="Abrir menú">
+        <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" x2="20" y1="6" y2="6"></line>
+          <line x1="4" x2="20" y1="12" y2="12"></line>
+          <line x1="4" x2="20" y1="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
   </header>
 
   <main>
@@ -26,6 +39,7 @@
 
       <article class="card">
         <span class="badge">Más vendido</span>
+        <img class="card-cover" src="img/paciente-silenciosa.svg" alt="Portada de La paciente silenciosa">
         <h3 class="card-title"><a href="detalle.html">La paciente silenciosa</a></h3>
         <p class="card-author">Alex Michaelides</p>
         <p class="card-price">19,90 €</p>
@@ -33,6 +47,7 @@
 
       <article class="card">
         <span class="badge"></span>
+        <img class="card-cover" src="img/ciudad-blanca.svg" alt="Portada de El silencio de la ciudad blanca">
         <h3 class="card-title"><a href="detalle.html">El silencio de la ciudad blanca</a></h3>
         <p class="card-author">Eva García Sáenz de Urturi</p>
         <p class="card-price">20,90 €</p>
@@ -40,12 +55,14 @@
 
       <article class="card">
         <span class="badge badge--novedad">Novedad</span>
+        <img class="card-cover" src="img/reina-roja.svg" alt="Portada de Reina Roja">
         <h3 class="card-title"><a href="detalle.html">Reina Roja</a></h3>
         <p class="card-author">Juan Gómez-Jurado</p>
         <p class="card-price">21,50 €</p>
       </article>
 
       <article class="card">
+        <img class="card-cover" src="img/mentalista.svg" alt="Portada de El mentalista">
         <h3 class="card-title"><a href="detalle.html">El mentalista</a></h3>
         <p class="card-author">Camilla Läckberg</p>
         <p class="card-price">22,90 €</p>
@@ -56,24 +73,27 @@
       <h2>Recomendados</h2>
 
       <article class="card">
+        <img class="card-cover" src="img/cicatriz.svg" alt="Portada de Cicatriz">
         <h3 class="card-title"><a href="detalle.html">Cicatriz</a></h3>
         <p class="card-author">Juan Gómez-Jurado</p>
         <p class="card-price">18,90 €</p>
-        <button type="button">Añadir a la cesta</button>
+        <button type="button" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
       </article>
 
       <article class="card">
+        <img class="card-cover" src="img/todo-arde.svg" alt="Portada de Todo arde">
         <h3 class="card-title"><a href="detalle.html">Todo arde</a></h3>
         <p class="card-author">Juan Gómez-Jurado</p>
         <p class="card-price">20,90 €</p>
-        <button type="button">Añadir a la cesta</button>
+        <button type="button" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
       </article>
 
       <article class="card">
+        <img class="card-cover" src="img/cuarto-mono.svg" alt="Portada de El cuarto mono">
         <h3 class="card-title"><a href="detalle.html">El cuarto mono</a></h3>
         <p class="card-author">J.D. Barker</p>
         <p class="card-price">19,95 €</p>
-        <button type="button">Añadir a la cesta</button>
+        <button type="button" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
       </article>
     </section>
   </main>
@@ -86,6 +106,26 @@
       <li><a href="perfil.html">Perfil</a></li>
     </ul>
   </nav>
+
+  <aside id="menu-drawer" popover class="drawer" aria-label="Menú lateral">
+    <button type="button" popovertarget="menu-drawer" popovertargetaction="hide" aria-label="Cerrar menú">✕</button>
+    <p>La Trastienda</p>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="explorar.html">Explorar</a></li>
+      <li><a href="carrito.html">Cesta</a></li>
+      <li><a href="perfil.html">Perfil</a></li>
+    </ul>
+  </aside>
+
+  <dialog id="modal-cesta" class="modal" aria-labelledby="titulo-modal-cesta">
+    <h2 id="titulo-modal-cesta">Añadido a tu cesta</h2>
+    <p>El libro se ha guardado en tu cesta. ¿Qué quieres hacer ahora?</p>
+    <a href="carrito.html">Ir a la cesta</a>
+    <form method="dialog">
+      <button type="submit">Seguir comprando</button>
+    </form>
+  </dialog>
 
 </body>
 </html>
